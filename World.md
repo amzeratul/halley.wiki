@@ -4,7 +4,7 @@ The world (**Halley::World**) is the top-level object that stores data for the [
 The world represents the set of entities that can see and interact with each other, plus the systems that can manipulate them, and the services they can access. You typically have only one world, but you could have more (if, for example, your game is simulating multiple independent "worlds").
 
 # Declaring a world in a YAML config file
-Worlds are normally declared as a YAML, which specifies which [[Systems]] run, in which order, and in which timelines. This YAML can then be picked up by the **createWorld** method of **Halley::EntityStage** (see [[Stages]]). An example file looks like this:
+Worlds are normally declared as a YAML, which specifies which [[Systems]] run, in which order, and in which [[timelines|Main Loop]]. This YAML can then be picked up by the **createWorld** method of **Halley::EntityStage** (see [[Stages]]). An example file looks like this:
 
 ```yaml
 ---
@@ -84,7 +84,7 @@ Obtains a pointer to the actual [[entity|Entities]], based on its **Halley::Enti
 ```c++
 void World::step(TimeLine timeline, Time elapsed);
 ```
-Steps the world on one of the timelines (see [[Main Loop]]). Typically called from **onVariableUpdate** and **onFixedUpdate**. This is where most of the world logic actually runs.
+Steps the world on one of the [[timelines|Main Loop]]. Typically called from **onVariableUpdate** and **onFixedUpdate**. This is where most of the world logic actually runs.
 
 ## render
 ```c++
