@@ -1,0 +1,54 @@
+# Overview
+The world (**Halley::World**) is the top-level object that stores data for the [[Entity Component System|ECS overview]].
+
+The world represents the set of entities that can see and interact with each other, plus the systems that can manipulate them, and the services they can access. You typically have only one world, but you could have more (if, for example, your game is simulating multiple independent "worlds").
+
+# Methods
+## Constructor
+```c++
+World::World(const HalleyAPI* api);
+```
+Creates a new world. Requires a pointer to the Halley [[API]]. You might instead want to create it using the **Halley::EntityStage** (see [[Stages]]).
+
+## addSystem
+```c++
+System& World::addSystem(std::unique_ptr<System> system, TimeLine timeline);
+```
+Manually adds a system to the world. You'd typically load the systems from a config file, instead (see [[Stages]]).
+
+## addService
+```c++
+Service& World::addService(std::shared_ptr<Service> service);
+```
+Adds a service to the world. You must manually add any services required by any of the systems before stepping the world for the first time.
+
+## createEntity
+```c++
+EntityRef World::createEntity();
+```
+Creates a new, empty entity. The returned **Halley::EntityRef** allows you to add components to it by chaining **.addComponent** on it. For example:
+
+```c++
+// todo
+```
+
+## destroyEntity
+todo
+
+## getEntity
+todo
+
+## tryGetEntity
+todo
+
+## step
+```c++
+void World::step(TimeLine timeline, Time elapsed);
+```
+Steps the world on one of the timelines. Typically called from **onVariableUpdate** and **onFixedUpdate**. This is where most of the world logic actually runs.
+
+## render
+```c++
+void World::render(RenderContext& rc) const;
+```
+Rendering analogue to **step**. This is where all render systems have a chance to execute.
