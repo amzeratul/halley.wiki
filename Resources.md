@@ -15,3 +15,40 @@ Halley comes with out-of-the-box support for the following resource types:
 * **ConfigFile**: A configuration file, read as YAML and imported as binary (see [[Config Files]]). _Should be stored under /assets_src/config_
 * **AudioClip**: A sound effect or music track (see [[Audio Clips]]). _Should be stored under /assets_src/audio_
 * **Font**: A vector or bitmap font, loaded as a vector field (see [[Fonts]]). _Should be stored under /assets_src/font_
+
+# The Halley::Resources class
+Resources are loaded by specifying their name and type via the **Halley::Resources** class, which is accessible from [[Stages]]. You will typically need to pass this class down to anything that needs to load resources. It's recommended that you do **not** store this as a static variable for convenience.
+
+## get
+```c++
+template <typename T> std::shared_ptr<const T> Resources::get(const String& name, ResourceLoadPriority priority = ResourceLoadPriority::Normal);
+```
+
+Returns a **std::shared_ptr** to a **const** instance of the resource you requested. If the resource has not yet been loaded, it's first loaded. Loaded resources are cached until unloaded. This will block for non-asynchronous resources. If the resource doesn't exist, an exception will be thrown. This method is thread-safe.
+
+For example:
+
+```c++
+std::shared_ptr<const MaterialDefinition> matDef = resources.get<MaterialDefinition>("Halley/Sprite");
+```
+
+## unload
+```c++
+template <typename T> std::shared_ptr<const T> Resources::unload(const String& name);
+```
+
+Unloads a resource with a given name.
+
+## exists
+```c++
+template <typename T> bool Resources::exists(const String& name);
+```
+
+Returns whether a resource with that name exists.
+
+## enumerate
+```c++
+template <typename T> std::vector<String> Resources::enumerate();
+```
+
+Returns a list of all resources available with a given type.
