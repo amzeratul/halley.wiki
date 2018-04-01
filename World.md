@@ -3,6 +3,32 @@ The world (**Halley::World**) is the top-level object that stores data for the [
 
 The world represents the set of entities that can see and interact with each other, plus the systems that can manipulate them, and the services they can access. You typically have only one world, but you could have more (if, for example, your game is simulating multiple independent "worlds").
 
+# Declaring a world in a YAML config file
+Worlds are normally declared as a YAML, which specifies which systems run, in which order, and in which timelines. This YAML can then be picked up by the **createWorld** method of **Halley::EntityStage** (see [[Stages]]). An example file looks like this:
+
+```yaml
+---
+timelines:
+  variableUpdate:
+    - TitleScreenUnitSpawn
+
+    - Move
+    - Hierarchy
+    - LoopingSound
+    - Time
+
+    - PlayerColour
+    - DestroyAfterAnimation
+    - SpriteAnimation
+    - TimeShader
+
+  render:
+    - SpriteRender
+    - UIShadowRender
+    - CameraRender
+...
+```
+
 # Methods
 ## Constructor
 ```c++
@@ -29,17 +55,30 @@ EntityRef World::createEntity();
 Creates a new, empty entity. The returned **Halley::EntityRef** allows you to add components to it by chaining **.addComponent** on it. For example:
 
 ```c++
-// todo
+// Create the game camera
+world->createEntity()
+	.addComponent(PositionComponent(Vector2f()))
+	.addComponent(CameraComponent(Camera(), 0, int(SpriteMasks::InWorld), Colour4f(0, 0, 0, 1), {}))
+	.addComponent(HierarchyComponent({}, camRoot.getEntityId(), {}, true, false));
 ```
 
 ## destroyEntity
-todo
+```c++
+void World::destroyEntity(EntityId id);
+```
+Destroys the entity with the given **Halley::EntityId**. Does nothing if the entity doesn't exist.
 
 ## getEntity
-todo
+```c++
+EntityRef World::getEntity(EntityId id);
+```
+Returns a **Halley::EntityRef** to the entity with **Halley::EntityId**. Throws an exception if it doesn't exist. Note that this method is considered a "loophole" around the entity system, and should not normally be used.
 
 ## tryGetEntity
-todo
+```c++
+Entity* tryGetEntity(EntityId id);
+```
+Obtains a pointer to the actual entity, based on its **Halley::EntityId**. Returns **nullptr** if it doesn't exist. Note that this method is a "loophole" on the entity system, and should not normally be used.
 
 ## step
 ```c++
