@@ -50,6 +50,7 @@ Welcome to the Halley documentation wiki!
     * [[Components]]
     * [[Systems]]
     * [[Services]]
+    * [[Messages]]
   * UI
     * [[Overview|UI Overview]]
     * [[Widgets]]
