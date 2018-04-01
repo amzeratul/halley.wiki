@@ -12,3 +12,23 @@ Halley also requires the following dependencies:
 * yaml-cpp (if building tools)
 * Freetype 2 (if building tools)
 * Recent version of Windows SDK (only for Windows)
+
+# Invoking CMake
+
+It's recommended that a folder called **build** is created on the root of your repo, and **CMake** is invoked from there ("out of tree" build).
+
+If building **without Halley tools**, some variant of this should work:
+
+```batch
+cmake -G "Visual Studio 15 2017 Win64" -DHALLEY_PATH=../halley -DBUILD_HALLEY_TOOLS=0 -DBUILD_HALLEY_TESTS=0 -DCMAKE_INCLUDE_PATH="path\to\include" -DCMAKE_LIBRARY_PATH="path\to\libs" -DBOOST_ROOT="path\to\boost" -DBoost_USE_STATIC_LIBS=1 ..
+```
+
+If building **with Halley tools**, then you'll need to enable that flag, and help CMake find boost, for example:
+
+```batch
+cmake -G "Visual Studio 15 2017 Win64" -DHALLEY_PATH=../halley -DBUILD_HALLEY_TOOLS=1 -DBUILD_HALLEY_TESTS=0 -DCMAKE_INCLUDE_PATH="path\to\include" -DCMAKE_LIBRARY_PATH="path\to\libs" -DBoost_USE_STATIC_LIBS=1 -DBOOST_LIBRARYDIR="c:\Boost\lib" -DBOOST_INCLUDEDIR="c:\Boost\include\boost-1_66" ..
+```
+
+# Build!
+
+If everything went well, then you've probably managed to get through the hardest part, so you should be able to just build the project now!
