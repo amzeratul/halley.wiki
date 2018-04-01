@@ -1,7 +1,7 @@
 # Overview
 The world (**Halley::World**) is the top-level object that stores data for the [[Entity Component System|ECS overview]].
 
-The world represents the set of entities that can see and interact with each other, plus the systems that can manipulate them, and the services they can access. You typically have only one world, but you could have more (if, for example, your game is simulating multiple independent "worlds").
+The world represents the set of [[entities|Entities]] that can see and interact with each other, plus the [[systems|Systems]] that can manipulate them, and the [[services|Services]] they can access. You typically have only one world in a given [[stage|Stages]], but you could have more (if, for example, your game is simulating multiple independent "worlds").
 
 # Declaring a world in a YAML config file
 Worlds are normally declared as a YAML, which specifies which [[Systems]] run, in which order, and in which [[timelines|Main Loop]]. This YAML can then be picked up by the **createWorld** method of **Halley::EntityStage** (see [[Stages]]). An example file looks like this:
