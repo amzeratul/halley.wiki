@@ -26,6 +26,8 @@ Welcome to the Halley documentation wiki!
   * [[Platform API]]
 * Libraries
   * Graphics
+    * [[Overview]]
+    * [[Render Context]]
     * [[Painter]]
     * [[Camera]]
     * [[Sprites]]
