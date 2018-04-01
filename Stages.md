@@ -1,5 +1,5 @@
 # Overview
-Stages (implemented by inheriting from **Halley::Stage**) are the abstraction for different "screens" of a game. For example, you might have a TitleStage, a GameStage, a CreditsStage, etc. At any given time, only one stage is running on a game. The first stage is created by the [[Game]] class, and Stages can transition to new ones by calling **Halley::CoreAPI::setStage** (see [[API]]).
+Stages (implemented by inheriting from **Halley::Stage**) are the abstraction for different "screens" of a game. For example, you might have a TitleStage, a GameStage, a CreditsStage, etc. At any given time, only one stage is running on a game. The first stage is created by the [[Game]] class, and Stages can transition to new ones by calling **Halley::CoreAPI::setStage** (see [[Core API]]).
 
 # Methods
 ## Constructor
