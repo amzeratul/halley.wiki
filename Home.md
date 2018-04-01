@@ -24,8 +24,11 @@ Welcome to the Halley documentation wiki!
   * [[Setup|Graphics Setup]]
   * [[Painter]]
   * [[Sprites]]
+  * [[Animation]]
+  * [[Text Rendering]]
   * [[Materials]]
   * [[Images and Textures]]
+  * [[Fonts]]
 * Audio
   * [[Overview|Audio Overview]]
   * [[Setup|Audio Setup]]
@@ -50,3 +53,5 @@ Welcome to the Halley documentation wiki!
   * [[Maths]]
   * [[Exceptions]]
   * [[String]]
+  * [[I18N]]
+  * [[Config Files]]
