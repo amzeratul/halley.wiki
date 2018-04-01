@@ -14,7 +14,7 @@ Welcome to the Halley documentation wiki!
   * [[Resources/Assets|Resources]]
   * [[Main Loop]]
 * APIs
-  * [[APIs overview|API]]
+  * [[Overview|API]]
   * [[Core API]]
   * [[System API]]
   * [[Video API]]
@@ -26,7 +26,7 @@ Welcome to the Halley documentation wiki!
   * [[Platform API]]
 * Libraries
   * Graphics
-    * [[Overview]]
+    * [[Overview|Graphics Overview]]
     * [[Render Context]]
     * [[Painter]]
     * [[Camera]]
@@ -47,6 +47,7 @@ Welcome to the Halley documentation wiki!
       * [[Mouse]]
       * [[Touch]]
   * Audio
+    * [[Overview|Audio Overview]]
     * [[Setup|Audio Setup]]
     * [[Audio Positioning and Playback]]
     * [[Audio Clips]]
