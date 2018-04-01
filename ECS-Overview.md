@@ -20,6 +20,7 @@ The general format for those YAML files is that they are multi-document files, e
 
 ```yaml
 ---
+
 message:
   name: PlayAnimationOnce
   members:
