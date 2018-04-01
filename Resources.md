@@ -52,3 +52,15 @@ template <typename T> std::vector<String> Resources::enumerate();
 ```
 
 Returns a list of all resources available with a given type.
+
+# Asynchronous Resources
+Some resource types are asynchronous, meaning that they will be returned while they're still loading. The engine will ensure consistency; the user does not need to worry about this.
+
+Textures and AudioClips are two examples of asynchronous resources. For textures, if the engine needs to actually bind the texture for drawing, it will stop and wait for it to be loaded. For audio clips, it will delay playback until it's available.
+
+# User-defined Resource Types
+It's also possible to define your own resource types. Resources must extend **Halley::Resource** (or **Halley::AsyncResource**). **Resources::init** will also have to be called with your resource type, and a proper static loader method must be available, like the one for existing resource types:
+
+```c++
+static std::unique_ptr<MyResource> MyResource::loadResource(ResourceLoader& loader);
+```
