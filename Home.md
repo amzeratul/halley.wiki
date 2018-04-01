@@ -47,6 +47,7 @@ Welcome to the Halley documentation wiki!
   * Entity Component System
     * [[Overview|ECS Overview]]
     * [[World]]
+    * [[Entities]]
     * [[Components]]
     * [[Systems]]
     * [[Services]]
