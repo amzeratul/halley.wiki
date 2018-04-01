@@ -32,7 +32,7 @@ Welcome to the Halley documentation wiki!
     * [[Camera]]
     * [[Sprites]]
     * [[Text Rendering]]
-    * [[SpritePainter]]
+    * [[Sprite Painter]]
     * [[Animation]]
     * [[Materials]]
     * [[Images and Textures]]
