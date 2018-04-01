@@ -13,6 +13,7 @@ Welcome to the Halley documentation wiki!
   * [[Stages]]
   * [[Assets]]
   * [[API]]
+  * [[Main Loop]]
 * Entity Component System
   * [[Overview|ECS Overview]]
   * [[World]]
