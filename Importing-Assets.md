@@ -1,6 +1,8 @@
 # The import stage
 Before building the project, you'll need to import assets at least once. This is because codegen is part of asset importing, and codegen needs to be executed before the project is run.
 
+When assets are imported, they are read from /assets_src, processed, and output to /assets. Likewise, codegen source is read from /gen_src and output to /gen. As such, make sure that /assets and /gen are .gitignored.
+
 Importing assets can be done in one of two ways:
 
 ## Halley Editor
