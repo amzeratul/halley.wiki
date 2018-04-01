@@ -1,16 +1,18 @@
-Welcome to the Halley wiki!
+![Halley Logo](https://camo.githubusercontent.com/b7885bca4e4e478897b0529e681488edaad9f165/687474703a2f2f6869676865726f7264657266756e2e636f6d2f73747566662f68616c6c65792f68616c6c65795f736361726c65742e706e67)
+
+Welcome to the Halley documentation wiki!
 
 # Building and Setup
-* [Creating a new Project](new_project)
-* [Importing assets](importing_assets)
-* [Building](building)
+* [[Creating a new Project|New Project]]
+* [[Importing Assets]]
+* [[Building]]
 
 # Reference
 * Core concepts
-  * [Game](core_game)
-  * [Stages](core_stages)
-  * [Assets](core_assets)
-  * [API](core_api)
+  * [[Game|Core Game]]
+  * [[Stages|Core Stages]]
+  * [[Assets|Core Assets]]
+  * [[API|Core API]]
 * Entity Component System
   * [Overview](ecs_overview)
   * [World](ecs_world)
