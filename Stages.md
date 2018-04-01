@@ -40,7 +40,7 @@ Like the method above, but runs on the fixed timeline (again, see [[Main Loop]])
 virtual void onRender(RenderContext& rc) const
 ```
 
-This method is responsible for drawing the screen when this stage is active.
+This method is responsible for drawing the screen when this stage is active. A [[Render Context]] is provided, see its documentation for details on how to use it to draw to the screen.
 
 # The EntityStage class
 A class called **Halley::EntityStage**, which extends **Halley::Stage**, is provided for your convenience.
