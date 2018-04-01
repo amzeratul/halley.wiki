@@ -3,50 +3,50 @@
 Welcome to the Halley documentation wiki!
 
 # Building and Setup
-* [[Creating a new Project|New Project]]
+* [[Creating a New Project]]
 * [[Importing Assets]]
 * [[Building]]
 
 # Reference
 * Core concepts
-  * [[Game|Core Game]]
-  * [[Stages|Core Stages]]
-  * [[Assets|Core Assets]]
-  * [[API|Core API]]
+  * [[Game]]
+  * [[Stages]]
+  * [[Assets]]
+  * [[API]]
 * Entity Component System
-  * [Overview](ecs_overview)
-  * [World](ecs_world)
-  * [Components](ecs_components)
-  * [Systems](ecs_systems)
-  * [Services](ecs_services)
+  * [[Overview|ECS Overview]]
+  * [[World]]
+  * [[Components]]
+  * [[Systems]]
+  * [[Services]]
 * Graphics
-  * [Overview](graphics_overview)
-  * [Setup](graphics_setup)
-  * [Painter](graphics_painter)
-  * [Sprites](graphics_sprites)
-  * [Materials](graphics_materials)
-  * [Images & Textures](graphics_images)
+  * [[Overview|Graphics Overview]]
+  * [[Setup|Graphics Setup]]
+  * [[Painter]]
+  * [[Sprites]]
+  * [[Materials]]
+  * [[Images and Textures]]
 * Audio
-  * [Overview](audio_overview)
-  * [Setup](audio_setup)
-  * [Positioning & Playback](audio_playback)
-  * [Audio Clips](audio_clips)
+  * [[Overview|Audio Overview]]
+  * [[Setup|Audio Setup]]
+  * [[Audio Positioning and Playback]]
+  * [[Audio Clips]]
 * Input
-  * [Overview](input_overview)
-  * [Input types](input_types)
-  * [Virtual input](input_virtual)
+  * [[Overview|Input Overview]]
+  * [[Input types]]
+  * [[Virtual input]]
 * UI
-  * [Overview](ui_overview)
-  * [Widgets](ui_widgets)
+  * [[Overview|UI Overview]]
+  * [[Widgets]]
 * Lua
-  * [Overview](lua_overview)
-  * [Bindings](lua_bindings)
+  * [[Overview|Lua Overview]]
+  * [[Bindings|Lua Bindings]]
 * Utils
-  * [Overview](utils_overview)
-  * [Concurrency](utils_concurrency)
-  * [Serialization](utils_serializer)
-  * [Filesystem](utils_filesystem)
-  * [File formats](utils_file_formats)
-  * [Maths](utils_maths)
-  * [Exceptions](utils_exceptions)
-  * [String](utils_string)
+  * [[Overview|Utils Overview]]
+  * [[Concurrency]]
+  * [[Serialization]]
+  * [[Filesystem]]
+  * [[File formats]]
+  * [[Maths]]
+  * [[Exceptions]]
+  * [[String]]
