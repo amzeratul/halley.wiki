@@ -3,6 +3,7 @@ Create a new repository for your project, and follow this directory structure:
 
 ```
  /
+ +-- .gitignore
  +-- CMakeLists.txt
  +-- /assets
     - [generated files go here]
@@ -50,6 +51,17 @@ set (HEADERS
      )
 
 halleyProject(project_name "${SOURCES}" "${HEADERS}" "" ${CMAKE_CURRENT_SOURCE_DIR}/bin)
+```
+
+# Setup .gitignore
+A minimum recommended .gitignore file is:
+
+```
+assets/
+bin/
+build/
+build-external/
+gen/
 ```
 
 # Build
