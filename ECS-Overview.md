@@ -54,6 +54,8 @@ component:
     - start: 'Halley::Vector2f'
     - end: 'Halley::Vector2f'
     - curveType: CurveType
+
+...
 ```
 
 For the details on the syntax of each specific type, see their documentation pages.
