@@ -11,7 +11,7 @@ Welcome to the Halley documentation wiki!
 * Core concepts
   * [[Game]]
   * [[Stages]]
-  * [[Assets]]
+  * [[Resources/Assets|Resources]]
   * [[Main Loop]]
 * APIs
   * [[APIs overview|API]]
