@@ -146,7 +146,77 @@ Each pass has the following properties:
 All shader files should be stored under `/assets_src/shader/`.
 
 # Using custom uniforms/constants
-todo
+
+The `uniforms` field of the material lists the constant blocks available on all stages of the pipeline. Note that Halley does not support uniforms outside of a block, since that behaviour is not supported in all platforms.
+
+`Halley/MaterialBase` defines the HalleyBlock material, which should always be the first block in any material used by the engine. It's used to fill the MVP (Model-View-Projection) matrix in an efficient way.
+
+```yaml
+---
+name: Halley/MaterialBase
+uniforms:
+  - HalleyBlock:
+    - u_mvp: mat4
+...
+```
+
+Inside each uniform block declaration, follows a list of the uniform names and their types. The types must be one of the following:
+* `float`: a single float
+* `vec2`: a (float, float) vector
+* `vec3`: a (float, float, float) vector
+* `vec4`: a (float, float, float, float) vector
+* `mat4`: a 4x4 float matrix
+
+For GLSL, the material block is resolved by name. It must be declared with `layout(std140)`.
+
+```glsl
+layout(std140) uniform HalleyBlock {
+	mat4 u_mvp;
+};
+```
+
+For HLSL, the material block is resolved by address. The first one will be on register **b0**, and so on.
+
+```hlsl
+cbuffer HalleyBlock : register(b0) {
+    float4x4 u_mvp;
+};
+```
+
+This means that if you are writing your own custom shader, and you declare a single uniform block, but you still derive from `Halley/MaterialBase` (including via deriving from `Halley/SpriteBase`), then your block will be at address b1:
+
+```yaml
+---
+name: Halley/DistanceFieldSprite
+base: sprite_base.yaml
+textures:
+  - tex0: sampler2D
+uniforms:
+  - MaterialBlock:
+    - u_smoothness: float
+    - u_outline: float
+    - u_outlineColour: vec4
+passes:
+  - blend: Alpha
+    shader:
+      - language: glsl
+        vertex: sprite.vertex.glsl
+        pixel: distance_field_sprite.pixel.glsl
+      - language: hlsl
+        vertex: sprite.vertex.hlsl
+        pixel: distance_field_sprite.pixel.hlsl
+...
+```
+
+```hlsl
+cbuffer MaterialBlock : register(b1) {
+	float u_smoothness;
+	float u_outline;
+	float4 u_outlineColour;
+};
+```
+
+Regardless of which block a uniform appears on, their names must be unique; that's because when invoking **Halley::Material**'s **set** method to set its value, it does not take the block into account. All values must be initialised before being used, failing to do so might result in junk data being sent to the shader.
 
 # Using custom vertex attribute layouts
 
