@@ -1,5 +1,5 @@
 # Overview
-Systems represent the code that modifies the [[Entities]] in the ECS [[World]]. Upon stepping the world, all systems on the timeline being stepped are executed, in order. For each of those systems, its relevant method (**update** or **render**) is called, in accordance to how the system was configured.
+Systems represent the code that modifies the [[Entities]] in the ECS [[World]]. Upon stepping the world, all systems on the [[timeline|Main Loop]] being stepped are executed, in order. For each of those systems, its relevant method (**update** or **render**) is called, in accordance to how the system was configured.
 
 Systems are half code generated, half user written.
 
