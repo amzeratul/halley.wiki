@@ -28,7 +28,40 @@ auto s6 = Sprite().setSprite(resources.get<SpriteSheet>("lights")->getSprite("my
 ```
 
 # Transforming sprites
-todo
+Sprites can be **positioned** by calling **setPos** or **setPosition**. This sets the position of their pivot (see below).
+
+```c++
+auto s = Sprite()
+	.setSprite(resources, "mySprite.png")
+	.setPos(Vector2f(50.0f, 30.0f));
+```
+
+The **pivot** can be set in relative terms by using **setPivot**, or in absolute terms using **setPivotAbsolute**. When using relative, **(0, 0)** refers to the top-left corner of the sprite and **(1, 1)** refers to the bottom-right corner of the sprite.
+
+```c++
+auto s = Sprite()
+	.setSprite(resources, "mySprite.png")
+	.setPos(Vector2f(50.0f, 30.0f))
+	.setPivot(Vector2f(0.5f, 0.5f)); // The pivot is now on the sprite's centre
+```
+
+The sprite can be **rotated** around by using **setRotation**. It always rotates around its pivot.
+
+```c++
+auto s = Sprite()
+	.setSprite(resources, "mySprite.png")
+	.setPos(Vector2f(50.0f, 30.0f))
+	.setPivot(Vector2f(0.5f, 0.5f))
+	.setRotation(Angle1f::fromDegrees(45.0f)); // Sprite is now rotated 45° around its pivot
+```
+
+**Size** and **scale** are two related, but distinct concepts. The size indicates the actual physical size of the sprite (typically, the same size as the cropped image), and the scale indicates the zoom level. This can make an important difference when using sliced sprites - you typically want to adjust their scale, not their size. **setSize** and **setScale** let you control those values directly. A convenience method called **scaleTo** is also provided, that computes the scale factor necessary for the sprite to reach a certain size.
+
+```c++
+Sprite()
+	.setImage(resources, "my32x32image.png")
+	.scaleTo(Vector2f(128.0f, 64.0f)); // Scale is now Vector2f(4.0f, 2.0f)
+```
 
 # Drawing sprites
 To draw a sprite, simply call the **draw** method with the painter as a parameter:
@@ -42,10 +75,14 @@ Sprite()
 
 You can also use the **drawSliced** method and pass a **Halley::Vector4s** representing the slices, to draw a non-sliced sprite with slices. Typically, though, you'd just set the sprite to be sliced. See below.
 
-# Sliced sprites
-
 # Pivots
+todo
+
+# Sliced sprites
+todo
 
 # Borders
+todo
 
 # Clipping
+todo
