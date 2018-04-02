@@ -154,12 +154,12 @@ void update(Halley::Time time)
 
 ### Individual/Parallel Render
 ```c++
-void render(RenderContext& rc, MainFamily& e)
+void render(Halley::RenderContext& rc, MainFamily& e)
 ```
 
 ### Global Render
 ```c++
-void render(RenderContext& rc)
+void render(Halley::RenderContext& rc)
 ```
 
 ## Working with families
@@ -180,7 +180,13 @@ const PlayersFamily* curPlayer2 = playersFamily.tryMatch([&] (const PlayersFamil
 ```
 
 ## init
-todo
+You may optionally declare a magical init method, that will be invoked via static reflection when the system is initialised (which happens before the first time it steps):
+
+```c++
+void init() {
+	// do some init
+}
+```
 
 ## onEntitiesAdded and onEntitiesRemoved
 todo
@@ -189,4 +195,17 @@ todo
 todo
 
 ## Accessing services
-todo
+If you request access to a specific service, you can access it with a generated method in the form _getServiceName_. For example, if you request access to **CombatService**, you'll have the following method available:
+
+```c++
+CombatService& getCombatService() const;
+```
+
+## Accessing World, Resources and API
+If you request access to the appropriate resource (see **Additional Declarations**, above), you can also invoke one of these methods from your system:
+
+```c++
+const Halley::HalleyAPI& getAPI() const;
+Halley::World& getWorld() const;
+Halley::Resources& getResources() const;
+```
