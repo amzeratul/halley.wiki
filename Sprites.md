@@ -6,7 +6,26 @@ Sprites are the main way in which images are drawn in Halley. Each sprite repres
 Sprites are can be drawn directly to a [[Painter]] (see **draw**, below), or they can be queued in a [[Sprite Painter]] for drawing with sorting.
 
 # Initialising sprites
-todo
+Sprites are typically constructed empty, then modified with accessors. The most typical way to initialise one is by providing an image name, and, optionally, a [[Material]] name (`Halley/Sprite` will be used by default).
+
+```c++
+auto s1 = Sprite().setImage(resources, "mySprite.png");
+auto s2 = Sprite().setImage(resources, "light.png", "Halley/SpriteAdd");
+```
+
+You can also pass explicit textures and material definitions, like so:
+
+```c++
+auto s3 = Sprite().setImage(resources.get<Texture>("mySprite.png"), resources.get<MaterialDefinition>("Halley/SpriteAdd"));
+```
+
+If the sprite is being loaded from a spritesheet, it's also possible to load them with the setSprite method:
+
+```c++
+auto s4 = Sprite().setSprite(resources, "lights", "myCoolLight", "Halley/SpriteAdd");
+auto s5 = Sprite().setSprite(resources.get<SpriteSheet>("lights"), "myCoolLight");
+auto s6 = Sprite().setSprite(resources.get<SpriteSheet>("lights")->getSprite("myCoolLight"));
+```
 
 # Transforming sprites
 todo
