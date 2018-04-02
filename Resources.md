@@ -16,6 +16,11 @@ Halley comes with out-of-the-box support for the following resource types:
 * **AudioClip**: A sound effect or music track (see [[Audio Clips]]). _Should be stored under /assets_src/audio_
 * **Font**: A vector or bitmap font, loaded as a vector field (see [[Fonts]]). _Should be stored under /assets_src/font_
 
+# Asset metafiles
+Asset files can have an accompanying metafile. The name of the metafile should be `origFileName.origExt.meta`, and it should sit side-by-side with the original file. For example, if you have a `myImage.png`, its corresponding metafile should be `myImage.png.meta`.
+
+Metafiles are **YAML** files. They can contain additional information relevant to each type of asset. See the relevant documentation page for more information on the types of meta data that can be stored for each format.
+
 # The Halley::Resources class
 Resources are loaded by specifying their name and type via the **Halley::Resources** class, which is accessible from [[Stages]]. You will typically need to pass this class down to anything that needs to load resources. It's recommended that you do **not** store this as a static variable for convenience.
 
