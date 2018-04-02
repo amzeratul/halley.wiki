@@ -66,6 +66,26 @@ passes:
 ...
 ```
 
+The `name` field specifies the name of the material. You'll need to use this name when setting up [[Sprites]] or loading the **MaterialDefinition** from the [[Resources]], for example.
+
+The `base` field specifies which material should be used as the base. Typically, this will be `Halley/SpriteBase`.
+
+The `attributes` field specifies the vertex attribute layout. See below.
+
+The `textures` field specifies the names and sampler type of textures. Currently only `sampler2D` is supported. The name of the texture should match the name of the uniform sampler2D in GLSL, but for HLSL, the ORDER of the textures is what matters - the first texture will be bound to register t0 (and sampler s0), and so on. For example, for the second example above:
+
+```c++
+// GLSL
+uniform sampler2D tex0;
+uniform sampler2D tex1;
+
+// HLSL
+Texture2D tex0 : register(t0);
+Texture2D tex1 : register(t1);
+SamplerState sampler0 : register(s0);
+SamplerState sampler1 : register(s1);
+```
+
 # Using MaterialDefinitions and Materials
 todo
 
