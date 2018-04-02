@@ -214,7 +214,7 @@ void onMessageReceived(const MyMessage& msg, MainFamily& e)
 Note that receiving messages only works on the **main** family. Messages that aren't received by any systems are simply silently dropped.
 
 ## Accessing services
-If you request access to a specific service, you can access it with a generated method in the form _getServiceName_. For example, if you request access to **CombatService**, you'll have the following method available:
+If you request access to a specific [[service|Services]], you can access it with a generated method in the form _getServiceName_. For example, if you request access to **CombatService**, you'll have the following method available:
 
 ```c++
 CombatService& getCombatService() const;
