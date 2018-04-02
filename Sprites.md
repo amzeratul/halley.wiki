@@ -84,9 +84,13 @@ auto s = Sprite()
 ```
 
 # Pivots
-todo
+The pivot is the "fixed point" of the sprite. It's the point that is at the actual position specified by the sprite. When rotating, scaling and flipping, the pivot does not move; all other points move AROUND it.
 
-# Colour and texture
+For example, if you have a sprite representing a rotating wheel, you might want to make sure the pivot is on the centre of the wheel, so it rotates around that point. Or, if you have a character in a platformer, you might want the pivot in the centre between the character's feet.
+
+The pivot can be read automatically from images (via metadata) and spritesheets. See [[Images and Textures]].
+
+# Colour, texture and material
 todo
 
 # Sliced sprites
