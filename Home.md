@@ -4,8 +4,8 @@ Welcome to the Halley documentation wiki!
 
 # Building and Setup
 * [[Creating a New Project]]
-* [[Importing Assets]]
 * [[Building]]
+* [[Importing Assets]]
 
 # Reference
 * Core concepts
@@ -37,7 +37,6 @@ Welcome to the Halley documentation wiki!
     * [[Materials and Shaders|Materials]]
     * [[Render Target]]
     * [[Images and Textures]]
-    * [[Aseprite Support]]
     * [[Fonts]]
   * Input
     * [[Overview|Input Overview]]
