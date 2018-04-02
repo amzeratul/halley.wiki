@@ -1,5 +1,5 @@
 # Overview
-Sprites are the main way in which images are drawn in Halley. Each sprite represents a quad (drawn as two triangles), which can be positioned, rotated, scaled, coloured and texture mapped. A sprite also contains a reference to a [[Material]]  that will be used to draw it, and it might contain clipping and slicing information.
+Sprites are the main way in which images are drawn in Halley. Each sprite represents a quad (drawn as two triangles), which can be positioned, rotated, scaled, coloured and texture mapped. A sprite also contains a reference to a [[Material|Materials]]  that will be used to draw it, and it might contain clipping and slicing information.
 
 [[Animation]] and [[Text Rendering]] generate sprites for rendering.
 
