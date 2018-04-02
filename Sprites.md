@@ -31,4 +31,21 @@ auto s6 = Sprite().setSprite(resources.get<SpriteSheet>("lights")->getSprite("my
 todo
 
 # Drawing sprites
-todo
+To draw a sprite, simply call the **draw** method with the painter as a parameter:
+
+```c++
+Sprite()
+	.setImage(resources, "mySprite.png")
+	.setPosition(Vector2f(100, 50))
+	.draw(painter);
+```
+
+You can also use the **drawSliced** method and pass a **Halley::Vector4s** representing the slices, to draw a non-sliced sprite with slices. Typically, though, you'd just set the sprite to be sliced. See below.
+
+# Sliced sprites
+
+# Pivots
+
+# Borders
+
+# Clipping
