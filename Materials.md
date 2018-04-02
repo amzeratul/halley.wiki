@@ -21,6 +21,40 @@ A few default materials are provided by Halley, such as:
 * `Halley/DistanceFieldSprite`: Renders images encoded with distance fields
 * `Halley/Text`: Renders distance field encoded text, with outlines
 
+# Using MaterialDefinitions and Materials
+
+Materials are usually bound when creating [[Sprites]]. If unspecified, sprites will typically default to `Halley/Sprite` material. Sprites will load their texture image into the first texture defined in the material.
+
+```c++
+Sprite sprite = Sprite().setImage(getResources(), "ui/border/mapeditor_bg", "Halley/SpriteOpaque");
+```
+
+The material defined in the YAML can be accessed via the [[Resources]] system by specifying its name and requesting type **Halley::MaterialDefinition**. This definition can be used to instantiate a **Halley::Material**, to which you can then set textures and/or uniforms:
+
+```c++
+auto mat = std::make_shared<Material>(getResource<MaterialDefinition>("Halley/Scanlines"));
+mat
+	->set("u_col0", Colour4f(0.08f))
+	.set("u_col1", Colour4f(0.07f))
+	.set("u_distance", 6.0f);
+background = Sprite().setMaterial(mat);
+```
+
+It's also possible to initialise the material via the sprite, and then access it to modify it:
+
+```c++
+background = Sprite()
+	.setImage(resources, "round_rect.png", "Halley/DistanceFieldSprite")
+	.setColour(Colour4f(0.0f, 0.0f, 0.0f, 0.4f))
+	.setPivot(Vector2f(0, 0));
+
+background.getMaterial()
+	.set("tex0", resources.get<Texture>("round_rect.png"))
+	.set("u_smoothness", 1.0f / 16.0f)
+	.set("u_outline", 0.5f)
+	.set("u_outlineColour", Colour(0.47f, 0.47f, 0.47f));
+```
+
 # Declaration
 Here's an example material, `Halley/Sprite`, which ships with Halley:
 
@@ -111,10 +145,8 @@ Each pass has the following properties:
 
 All shader files should be stored under `/assets_src/shader/`.
 
-# Using MaterialDefinitions and Materials
-todo
-
 # Using custom uniforms/constants
+todo
 
 # Using custom vertex attribute layouts
 
