@@ -97,8 +97,16 @@ You can manually specify the texture rectangle that this sprite represents by ca
 
 It's also possible to manually set a sprite's material by calling **setMaterial**.
 
+A sprite can be set to be invisible by calling **setVisible**. Invisible sprites don't get drawn, and, in fact, don't even get sent to the painter.
+
 # Sliced sprites
-todo
+A sprite can be 9-sliced. This is typically done via the asset's metafile (see [[Images and Textures]]). The 9-slice is defined by four border values, which is the distance from the edge of the image on left, top, right, bottom. This is typically represented as a **Halley::Vector4s**, with those four values in that order.
+
+It's called a 9-slice because the sprite is sliced in 9 sprites, like in a `#` sign.
+
+When drawing a sliced sprite, the centre piece resizes normally, the corner pieces don't resize at all, and the edge pieces only resize along the centre. This is very useful when drawing UI boxes, for example. If the sprite is loaded from a sliced image, it will automatically load slicing information and be drawn as sliced. You can manually specify the slicing of a sprite by calling **setSliced**, or undo it by calling **setNotSliced**.
+
+Note: sliced sprites are not currently batched together.
 
 # Borders
 todo
