@@ -34,7 +34,7 @@ Welcome to the Halley documentation wiki!
     * [[Text Rendering]]
     * [[Sprite Painter]]
     * [[Animation]]
-    * [[Materials]]
+    * [[Materials and Shaders|Materials]]
     * [[Images and Textures]]
     * [[Fonts]]
     * [[Render Target]]
