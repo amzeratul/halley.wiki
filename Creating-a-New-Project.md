@@ -66,4 +66,4 @@ gen/
 ```
 
 # Build
-For the next step, see [[Importing Assets]]
+For the next steps, see [[Building]] and [[Importing Assets]]
