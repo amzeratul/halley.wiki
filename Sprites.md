@@ -27,6 +27,18 @@ auto s5 = Sprite().setSprite(resources.get<SpriteSheet>("lights"), "myCoolLight"
 auto s6 = Sprite().setSprite(resources.get<SpriteSheet>("lights")->getSprite("myCoolLight"));
 ```
 
+# Drawing sprites
+To draw a sprite, simply call the **draw** method with the painter as a parameter:
+
+```c++
+Sprite()
+	.setImage(resources, "mySprite.png")
+	.setPosition(Vector2f(100, 50))
+	.draw(painter);
+```
+
+You can also use the **drawSliced** method and pass a **Halley::Vector4s** representing the slices, to draw a non-sliced sprite with slices. Typically, though, you'd just set the sprite to be sliced. See below.
+
 # Transforming sprites
 Sprites can be **positioned** by calling **setPos** or **setPosition**. This sets the position of their pivot (see below).
 
@@ -63,19 +75,18 @@ Sprite()
 	.scaleTo(Vector2f(128.0f, 64.0f)); // Scale is now Vector2f(4.0f, 2.0f)
 ```
 
-# Drawing sprites
-To draw a sprite, simply call the **draw** method with the painter as a parameter:
+Sprites can also be **flipped** horizontally around its pivot with **setFlip**. This is a binary flag. If you want to flip vertically, you can flip it horizontally, then rotate it by 180 degrees.
 
 ```c++
-Sprite()
-	.setImage(resources, "mySprite.png")
-	.setPosition(Vector2f(100, 50))
-	.draw(painter);
+auto s = Sprite()
+	.setSprite(resources, "mySprite.png")
+	.setFlip(true);
 ```
 
-You can also use the **drawSliced** method and pass a **Halley::Vector4s** representing the slices, to draw a non-sliced sprite with slices. Typically, though, you'd just set the sprite to be sliced. See below.
-
 # Pivots
+todo
+
+# Colour and texture
 todo
 
 # Sliced sprites
