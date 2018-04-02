@@ -91,7 +91,11 @@ For example, if you have a sprite representing a rotating wheel, you might want 
 The pivot can be read automatically from images (via metadata) and spritesheets. See [[Images and Textures]].
 
 # Colour, texture and material
-todo
+The **colour** of the sprite can be set with **setColour**. The default colour is opaque white (Colour4f(1, 1, 1, 1)). This will be passed on to the pixel shader to do as it pleases with it. The implementation from `Halley/Sprite` will modulate the sprite's colours with the colour passed, so the colour can be used to tint the sprite or fade it out with alpha. Colour values above 1 are supported, and Halley's shaders will interpret that as a value to add on top of the colour (causing brightening).
+
+You can manually specify the texture rectangle that this sprite represents by calling **setTexRect**. The coordinates are in (0, 0) to (1, 1) format, with (0, 0) at the top-left.
+
+It's also possible to manually set a sprite's material by calling **setMaterial**.
 
 # Sliced sprites
 todo
