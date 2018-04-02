@@ -189,10 +189,29 @@ void init() {
 ```
 
 ## onEntitiesAdded and onEntitiesRemoved
-todo
+You can also declare magical `onEntitiesAdded` or `onEntitiesRemoved` methods for any of your system's families. If you do, this method will get invoked every time entities are (respectively) added or removed to that family. This gets called before your main method (but after `init`). They should be in the form:
+
+```c++
+void onEntitiesAdded(Halley::Span<MyFamily> es)
+void onEntitiesRemoved(Halley::Span<MyFamily> es)
+```
+
+Halley::Span can be iterated with a C++11 for-each loop.
 
 ## Sending and Receiving Messages
-todo
+If you declare that your system **sends** a specific type of message, the code generator will generate a method that you can invoke, in the form:
+
+```c++
+void sendMessage(Halley::EntityId entityId, const MyMessage& msg)
+```
+
+If you declare that your system **receives** a message, then you MUST declare a public method with the following signature to receive the message:
+
+```c++
+void onMessageReceived(const MyMessage& msg, MainFamily& e)
+```
+
+Note that receiving messages only works on the **main** family. Messages that aren't received by any systems are simply silently dropped.
 
 ## Accessing services
 If you request access to a specific service, you can access it with a generated method in the form _getServiceName_. For example, if you request access to **CombatService**, you'll have the following method available:
