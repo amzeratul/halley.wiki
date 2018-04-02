@@ -7,7 +7,7 @@ Note that the position of the camera represents its **centre**. A typical camera
 auto cam = Camera(Vector2f(1280, 720) * 0.5f);
 ```
 
-To use a camera, it must be bound to a [[Render Context]] before it's bound. See render context documentation for more information.
+To use a camera, it must be bound to a [[Render Context]] before it's used. See render context documentation for more information.
 
 # Methods
 ## setPosition
