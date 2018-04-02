@@ -52,7 +52,7 @@ Adds a [[service|Services]] to the world. You must manually add any services req
 ```c++
 EntityRef World::createEntity();
 ```
-Creates a new, empty [[entity||Entities]]. The returned **Halley::EntityRef** allows you to add components to it by chaining **.addComponent** on it. For example:
+Creates a new, empty [[entity|Entities]]. The returned **Halley::EntityRef** allows you to add components to it by chaining **.addComponent** on it. For example:
 
 ```c++
 // Create the game camera
