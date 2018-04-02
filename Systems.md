@@ -199,7 +199,7 @@ void onEntitiesRemoved(Halley::Span<MyFamily> es)
 Halley::Span can be iterated with a C++11 for-each loop.
 
 ## Sending and Receiving Messages
-If you declare that your system **sends** a specific type of message, the code generator will generate a method that you can invoke, in the form:
+If you declare that your system **sends** a specific type of [[message|Messages]], the code generator will generate a method that you can invoke, in the form:
 
 ```c++
 void sendMessage(Halley::EntityId entityId, const MyMessage& msg)
