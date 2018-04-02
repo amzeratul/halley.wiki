@@ -117,7 +117,7 @@ attributes:
 ...
 ```
 
-Valid material types are:
+Valid attribute types are:
 * `float`: a single float
 * `vec2`: a (float, float) vector
 * `vec3`: a (float, float, float) vector
