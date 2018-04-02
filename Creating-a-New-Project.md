@@ -3,26 +3,27 @@ Create a new repository for your project, and follow this directory structure:
 
 ```
  /
+ |
  +-- .gitignore
  +-- CMakeLists.txt
  +-- /assets
-    - [generated files go here]
+ |  - [generated files go here]
  +-- /assets_src 
-    - YOUR ASSETS HERE
+ |  - YOUR ASSETS HERE
  +-- /bin
-    - [where your binaries will go]
+ |  - [where your binaries will go]
  +-- /build
-    - [where your CMake build files will go]
+ |  - [where your CMake build files will go]
  +-- /gen
-    - [generated files go here]
+ |  - [generated files go here]
  +-- /gen_src
-    - YOUR CODEGEN SOURCE HERE
+ |  - YOUR CODEGEN SOURCE HERE
  +-- /halley
-    - submodule or clone of the halley repo
+ |  - submodule or clone of the halley repo
  +-- /halley-external
-     - submodules or clones of external halley modules (e.g. console ports)
+ |   - submodules or clones of external halley modules (e.g. console ports)
  +-- /plugins
-     - plugins for the editor can go here
+ |   - plugins for the editor can go here
  +-- /src
      - YOUR GAME SOURCE
 ```
