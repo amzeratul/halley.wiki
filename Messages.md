@@ -1,5 +1,5 @@
 # Overview
-Messages can be sent from any system to any entity. Any other system can then capture that message, provided that:
+Messages can be sent from any [[system|Systems]] to any [[entity|Entities]]. Any other system can then capture that message, provided that:
 
 1. It has the recipient entity in its main family
 1. It has registered itself to receive that type of message
