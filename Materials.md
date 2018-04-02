@@ -89,10 +89,32 @@ SamplerState sampler0 : register(s0);
 SamplerState sampler1 : register(s1);
 ```
 
-The `uniforms` field allows you to list blocks of uniforms. For each block, you can specify which members it contains.
+The `uniforms` field allows you to list blocks of uniforms. See below.
+
+The `passes` field allows you to list your passes. Most materials only have one pass, but they can have multiple passes. For each draw call, passes are run in order.
+
+## Pass properties
+
+Each pass has the following properties:
+
+`blend` specifies which blend type to use. The following blend modes are supported:
+* `Opaque`: Does not perform any blending or alpha masking (default)
+* `Alpha`: Performs standard alpha blending
+* `AlphaPremultiplied`: Performs premultiplied alpha blending (recommended for sprites)
+* `Add`: Performs add blend
+
+`shader` allows you to list groups of shaders. Each group of shader has the following properties:
+* `language`: Should be `hlsl` or `glsl`
+* `vertex`: Specify the vertex shader file
+* `geometry`: Specify the geometry shader file (optional)
+* `pixel`: Specify the pixel/fragment shader file
+
+All shader files should be stored under `/assets_src/shader/`.
 
 # Using MaterialDefinitions and Materials
 todo
+
+# Using custom uniforms/constants
 
 # Using custom vertex attribute layouts
 
