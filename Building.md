@@ -14,6 +14,10 @@ Halley also requires the following dependencies:
 * Freetype 2.6.3+ (if building tools)
 * Recent version of Windows 10 SDK (only for Windows)
 
+## Codegen
+
+To build a Halley project, you need to run codegen on it first, or it will fail. This is part of the [[Importing Assets]] stage. However, if you're building your project and Halley on the same go, and you're building the Halley tools needed for importing the assets, you might have to build first (so the tools build and the game fails), then import, then build again.
+
 ## Invoking CMake
 
 It's recommended that a folder called **build** is created on the root of your repo, and **CMake** is invoked from there ("out of tree" build).
