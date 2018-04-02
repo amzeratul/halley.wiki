@@ -1,5 +1,24 @@
 # Overview
-todo
+Materials describe how a particular draw call (including [[Sprites]] and [[Text Rendering]]) should look like. They store the following information:
+
+* The vertex attribute layout
+* The textures/samplers used
+* The uniforms/constants used
+* The drawing passes, and, for each of them:
+  * The blend mode used
+  * The vertex, geometry and pixel shaders used, for each language supported
+
+Materials may inherit from other materials, copying their original properties and overriding them. Most materials inherit from `Halley/SpriteBase`, since that defines the standard vertex attribute layout.
+
+A few default materials are provided by Halley, such as:
+
+* `Halley/SpriteBase`: Base material that describes the standard vertex attribute layout used by Halley [[Sprites]]
+* `Halley/Sprite`: Standard alpha blended sprite
+* `Halley/SpriteAdd`: Standard add blended sprite
+* `Halley/SpriteOpaque`: Standard opaque blended sprite
+* `Halley/SolidColour`: Draws a solid colour, without textures
+* `Halley/DistanceFieldSprite`: Renders images encoded with distance fields
+* `Halley/Text`: Renders distance field encoded text, with outlines
 
 # Declaration
 Here's an example material, `Halley/Sprite`, which ships with Halley:
