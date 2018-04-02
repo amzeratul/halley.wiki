@@ -140,7 +140,44 @@ REGISTER_SYSTEM(VelocitySystem)
 ```
 
 ## Main method signatures
-todo
+There are four possible main method signatures, depending on whether the method is `update` or `render`, and whether the strategy is `global` or not (`individual` or `parallel`). They are as follows:
+
+### Individual/Parallel Update
+```c++
+void update(Halley::Time time, MainFamily& e)
+```
+
+### Global Update
+```c++
+void update(Halley::Time time)
+```
+
+### Individual/Parallel Render
+```c++
+void render(RenderContext& rc, MainFamily& e)
+```
+
+### Global Render
+```c++
+void render(RenderContext& rc)
+```
+
+## Working with families
+You can iterate through a family by simply using the C++11 for-each construct on the family name. For example:
+
+```c++
+for (auto& e: mainFamily) {
+	auto& cam = e.camera.camera;
+	cam.setPosition((e.position.position + e.camera.offset).round());
+}
+```
+
+You can also find a family element that matches a predicate by using `.match` or `.tryMatch`:
+
+```c++
+const PlayersFamily& curPlayer = playersFamily.match([&] (const PlayersFamily& p) { return p.armyId.id == curArmy; });
+const PlayersFamily* curPlayer2 = playersFamily.tryMatch([&] (const PlayersFamily& p) { return p.armyId.id == curArmy; });
+```
 
 ## init
 todo
