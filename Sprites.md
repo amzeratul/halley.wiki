@@ -109,7 +109,16 @@ When drawing a sliced sprite, the centre piece resizes normally, the corner piec
 Note: sliced sprites are not currently batched together.
 
 # Borders
-todo
+Halley's asset importer will trim empty space around an image by default, even if it was supposed to be part of the sprite. Although this behaviour can be disabled (see [[Images and Textures]]), you sometimes want to keep it (for the performance gains), but still know the original size. The **getOuterBorder** method returns a **Halley::Vector4s** that tells you how much border was trimmed from, in order, left, top, right, bottom.
 
 # Clipping
-todo
+A sprite can be drawn with clipping on. It can be set or removed with **setClip**. Clipping is relative to the pivot of the sprite, so, for example:
+
+```c++
+Sprite()
+	.setImage(resources, "my32x32image.png")
+	.setPivot(Vector2f(0.5f, 0.5f))
+	.setClip(Rect4f(0, 0, 16, 16));  // Only shows the bottom-right of the sprite
+```
+
+Clipped sprites cannot be batched.
