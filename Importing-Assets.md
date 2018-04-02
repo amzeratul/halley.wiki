@@ -3,6 +3,8 @@ Before building the project, you'll need to import assets at least once. This is
 
 When assets are imported, they are read from **/assets_src**, processed, and output to **/assets**. Likewise, codegen source is read from **/gen_src** and output to **/gen**. As such, make sure that **/assets** and **/gen** are **.gitignore**d.
 
+Assets on Halley's **/shared_assets** folder are ALSO imported into every project. This contains files such as default materials and shaders.
+
 Importing assets can be done in one of two ways:
 
 ## Halley Editor
