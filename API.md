@@ -13,3 +13,9 @@ The **Halley API** is a set of abstract interfaces that represent implementation
 * [[Platform API]] - Platform features, such as authentication, achievements, etc (platform dependant)
 
 For information on how to initialise the API, see [[Game]].
+
+# Dummy APIs
+
+Dummy APIs are provided with the engine. With the exception of System, they are sufficient to allow games to run on an environment where the remaining APIs have not yet been implemented. This allows for quicker iteration on porting to new platforms.
+
+Dummy APIs are always registered, but have lower priority, and should be taken over by any real implementation.
