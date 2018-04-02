@@ -74,11 +74,13 @@ The `attributes` field specifies the vertex attribute layout. See below.
 
 The `textures` field specifies the names and sampler type of textures. Currently only `sampler2D` is supported. The name of the texture should match the name of the uniform sampler2D in GLSL, but for HLSL, the ORDER of the textures is what matters - the first texture will be bound to register t0 (and sampler s0), and so on. For example, for the second example above:
 
-```c++
+```glsl
 // GLSL
 uniform sampler2D tex0;
 uniform sampler2D tex1;
+```
 
+```hlsl
 // HLSL
 Texture2D tex0 : register(t0);
 Texture2D tex1 : register(t1);
@@ -130,3 +132,35 @@ struct SpriteVertexAttrib
 	char _padding[8];
 };
 ```
+
+In GLSL, the attributes are passed to the vertex shader by name:
+
+```glsl
+in vec4 a_vertPos;
+in vec2 a_position;
+in vec2 a_pivot;
+in vec2 a_size;
+in vec2 a_scale;
+in vec4 a_colour;
+in vec4 a_texCoord0;
+in float a_rotation;
+in float a_textureRotation;
+```
+
+However, in HLSL, the name is stripped of its prefix, converted to uppercase, and used as the name of the semantics:
+
+```hlsl
+struct VIn {
+    float4 vertPos : VERTPOS;
+    float2 position : POSITION;
+    float2 pivot : PIVOT;
+    float2 size : SIZE;
+    float2 scale : SCALE;
+    float4 colour : COLOUR;
+    float4 texCoord0 : TEXCOORD0;
+    float rotation : ROTATION;
+    float textureRotation : TEXTUREROTATION;
+};
+```
+
+Because of this, you always need an attribute named `a_position`, so HLSL gets its mandatory `POSITION` semantic.
