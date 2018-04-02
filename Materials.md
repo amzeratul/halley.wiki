@@ -8,10 +8,11 @@ Materials describe how a particular draw call (including [[Sprites]] and [[Text 
   * The blend mode used
   * The vertex, geometry and pixel shaders used, for each language supported
 
-Materials may inherit from other materials, copying their original properties and overriding them. Most materials inherit from `Halley/SpriteBase`, since that defines the standard vertex attribute layout.
+Materials may inherit from other materials, copying their original properties and overriding them. Most materials inherit from `Halley/SpriteBase`, since that defines the standard vertex attribute layout, which, in turn, inherits from `Halley/MaterialBase`, which allows Halley to inject its MVP matrix into the shader.
 
 A few default materials are provided by Halley, such as:
 
+* `Halley/MaterialBase`: Base material that describes the Halley constant block, used for the MVP matrix
 * `Halley/SpriteBase`: Base material that describes the standard vertex attribute layout used by Halley [[Sprites]]
 * `Halley/Sprite`: Standard alpha blended sprite
 * `Halley/SpriteAdd`: Standard add blended sprite
@@ -88,6 +89,8 @@ SamplerState sampler0 : register(s0);
 SamplerState sampler1 : register(s1);
 ```
 
+The `uniforms` field allows you to list blocks of uniforms. For each block, you can specify which members it contains.
+
 # Using MaterialDefinitions and Materials
 todo
 
@@ -100,6 +103,7 @@ The base sprite material:
 ```yaml
 ---
 name: Halley/SpriteBase
+base: material_base.yaml
 attributes:
   - a_vertPos: vec4          # xy = relative position of vertex [0..1], zw = relative position of texture [0..1]
   - a_position: vec2         # position (world space)
@@ -113,7 +117,14 @@ attributes:
 ...
 ```
 
-Note how it matches **Halley::SpriteVertexAttrib**:
+Valid material types are:
+* `float`: a single float
+* `vec2`: a (float, float) vector
+* `vec3`: a (float, float, float) vector
+* `vec4`: a (float, float, float, float) vector
+* `mat4`: a 4x4 float matrix
+
+Note how the material definition above matches **Halley::SpriteVertexAttrib**:
 
 ```c++
 struct SpriteVertexAttrib
