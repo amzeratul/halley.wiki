@@ -35,9 +35,10 @@ Welcome to the Halley documentation wiki!
     * [[Sprite Painter]]
     * [[Animation]]
     * [[Materials and Shaders|Materials]]
-    * [[Images and Textures]]
-    * [[Fonts]]
     * [[Render Target]]
+    * [[Images and Textures]]
+    * [[Aseprite Support]]
+    * [[Fonts]]
   * Input
     * [[Overview|Input Overview]]
     * Input Types
