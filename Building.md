@@ -9,8 +9,8 @@ Halley also requires the following dependencies:
 * libogg
 * libvorbis
 * Lua 5.3
+* ShaderConductor
 * SDL 2.0.2 (recomended: 2.0.7+) (only for PC ports)
-* yaml-cpp 0.5.3+ (if building tools)
 * Freetype 2.6.3+ (if building tools)
 * Recent version of Windows 10 SDK (only for Windows)
 
