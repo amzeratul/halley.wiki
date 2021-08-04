@@ -6,9 +6,6 @@ A recent version (3.10+) of CMake is required to build the project.
 
 Halley also requires the following dependencies:
 * Boost 1.66.0+ (headers only unless building tools)
-* libogg
-* libvorbis
-* Lua 5.3
 * ShaderConductor
 * SDL 2.0.2 (recomended: 2.0.7+) (only for PC ports)
 * Freetype 2.6.3+ (if building tools)
