@@ -15,6 +15,7 @@ actions:
 ...
 ```
 This file contains an action and has a clip called music.ogg, inside "assets_src/audio/music", and it sets the music not loop.
+
 6. Run `halley-cmd import projDir halleyDir`.
 7. In your Stage make a member example: `Halley::AudioHandle m_music`.
 8. In `YourStage::Init()` put this: 
