@@ -23,6 +23,6 @@ This file contains an action and has a clip called music.ogg, inside "assets_src
   // Stop things from previous Stage
   getAudioAPI().stopAllMusic();
   // Play some music
-  m_Music = getAudioAPI().playMusic("music");
+  m_music = getAudioAPI().playMusic("music");
 ```
 9. Done!! your `m_music` will have some utilities to tweak your sounds.
