@@ -1,5 +1,3 @@
-# How to's
-
 ## Play Music:
 1. In your project setup, you should have the "assets_src" folder, that's where you put your assets in human formats.
 2. Make two folders inside "assets_src": "audio" and "audio_event".
